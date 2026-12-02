@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="College Event Management Portal — discover events, register, and stay updated.">
+  <title>CampusConnect | College Event Management</title>
+  <style>
+    :root{--bg:#f6f7fb;--ink:#171a2b;--muted:#697087;--purple:#6557e8;--purple2:#8c5cf6;--line:#e9eaf2;--card:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:850;font-size:1.28rem;letter-spacing:-.7px}.brand span{color:var(--purple)}
+    nav{display:flex;gap:28px;color:#555d73;font-size:.94rem}nav a:hover{color:var(--purple)}
+    .btn{border:0;border-radius:12px;padding:12px 18px;background:var(--purple);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+    .btn:hover{background:#5144d2;transform:translateY(-1px)}.btn.light{background:#efedff;color:var(--purple)}
+    .hero{padding:76px 0 64px;background:radial-gradient(circle at 85% 20%,#e4dcff 0,transparent 30%),linear-gradient(115deg,#f1efff,#f9f8ff 55%,#f1f5ff)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
+    .eyebrow{display:inline-block;background:#e8e5ff;color:#5b4bd5;border-radius:30px;padding:8px 13px;font-size:.8rem;font-weight:800;letter-spacing:.5px}
+    h1{font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.03;letter-spacing:-3px;margin:20px 0}
+    h1 em{font-style:normal;color:var(--purple)}.hero p{color:var(--muted);font-size:1.08rem;line-height:1.75;max-width:590px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-art{min-height:310px;border-radius:28px;background:linear-gradient(145deg,#6e5ce8,#a36af4);padding:26px;color:white;box-shadow:0 25px 60px #6655d533;position:relative;overflow:hidden}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff44;border-radius:50%;width:260px;height:260px;right:-65px;top:-75px}
+    .hero-art:after{width:180px;height:180px;right:35px;top:130px}
+    .art-label{font-size:.8rem;opacity:.8}.art-title{font-size:2rem;font-weight:850;line-height:1.1;margin:16px 0}
+    .event-ticket{position:absolute;bottom:25px;left:25px;right:25px;background:#ffffffed;color:#25233b;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+    .ticket-date{font-size:.76rem;color:#74738a}.ticket-name{font-weight:800;margin-top:4px}.ticket-icon{font-size:2rem}
+    section{padding:65px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+    h2{font-size:2rem;letter-spacing:-1px;margin:0 0 8px}.sub{color:var(--muted);margin:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-28px;position:relative}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 28px #20204408}
+    .stat strong{display:block;font-size:1.7rem;color:var(--purple)}.stat span{font-size:.88rem;color:var(--muted)}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:#fff;color:#626980;padding:9px 15px;border-radius:30px;cursor:pointer}.filter.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+    .events{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .event{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.event:hover{transform:translateY(-4px);box-shadow:0 16px 35px #20204412}
+    .event-banner{height:145px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:linear-gradient(135deg,#e9e5ff,#d9f0ff)}
+    .event:nth-child(3n+2) .event-banner{background:linear-gradient(135deg,#ffe8e4,#ffe9c9)}.event:nth-child(3n) .event-banner{background:linear-gradient(135deg,#dff8ed,#e3e9ff)}
+    .event-body{padding:18px}.tag{font-size:.72rem;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.6px}
+    .event h3{margin:8px 0;font-size:1.15rem}.event p{color:var(--muted);font-size:.88rem;line-height:1.5;margin:0 0 15px}
+    .meta{display:flex;justify-content:space-between;gap:10px;color:#73798d;font-size:.78rem;border-top:1px solid var(--line);padding-top:13px;margin-bottom:15px}
+    .event .btn{width:100%;padding:10px}
+    .about{background:#fff}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .about-box{background:#f2f0ff;border-radius:22px;padding:30px}.about-box h3{font-size:1.4rem;margin:0 0 12px}.about-box p{color:var(--muted);line-height:1.7}
+    .steps{display:grid;gap:15px;margin-top:22px}.step{display:flex;gap:13px;align-items:flex-start}.num{background:#e9e6ff;color:var(--purple);font-weight:850;border-radius:10px;padding:8px 11px}
+    footer{background:#17182b;color:#fff;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#c3c4d2;font-size:.88rem}
+    dialog{border:0;border-radius:20px;padding:0;width:min(460px,92%);box-shadow:0 25px 80px #10102055}dialog::backdrop{background:#14132999;backdrop-filter:blur(3px)}
+    .modal{padding:26px}.modal h2{font-size:1.5rem}.modal p{color:var(--muted);line-height:1.5}.field{margin:14px 0}.field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #dfe1eb;border-radius:10px;font:inherit;outline-color:var(--purple)}
+    .modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions>*{flex:1}.close{background:#f0f0f5;color:#555}
+    .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px;background:#fff;border-radius:16px}
+    @media(max-width:800px){nav{display:none}.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{min-height:270px}.events{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.events{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:1.35rem}.stat span{font-size:.75rem}.section-head{align-items:start;flex-direction:column}h1{letter-spacing:-2px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">Campus<span>Connect</span></a><nav><a href="#home">Home</a><a href="#events">Explore Events</a><a href="#about">About</a></nav><a class="btn" href="#events">Find Events</a></div></header>
+<main>
+  <section class="hero" id="home"><div class="wrap hero-grid">
+    <div><span class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</span><h1>Make campus life <em>unforgettable.</em></h1><p>Discover college events, connect with fellow students, and turn your ideas into experiences. Everything happening on campus, all in one place.</p><div class="hero-actions"><a class="btn" href="#events">Explore Events&nbsp; →</a><a class="btn light" href="#about">How it works</a></div></div>
+    <div class="hero-art"><div class="art-label">CAMPUS HIGHLIGHT</div><div class="art-title">Create.<br>Connect.<br>Celebrate.</div><div class="event-ticket"><div><div class="ticket-date">UPCOMING EVENT · DEC 18</div><div class="ticket-name">Campus Fest 2026</div></div><div class="ticket-icon">🎉</div></div></div>
+  </div></section>
+  <div class="wrap stats"><div class="stat"><strong>12+</strong><span>Events to explore</span></div><div class="stat"><strong>3</strong><span>Event categories</span></div><div class="stat"><strong>1 place</strong><span>For your campus community</span></div></div>
+  <section id="events"><div class="wrap"><div class="section-head"><div><h2>Upcoming events</h2><p class="sub">Find your next campus experience.</p></div><span class="sub" id="eventCount">6 events</span></div>
+    <div class="filters"><button class="filter active" data-filter="All">All events</button><button class="filter" data-filter="Technical">Technical</button><button class="filter" data-filter="Cultural">Cultural</button><button class="filter" data-filter="Sports">Sports</button></div>
+    <div class="events" id="eventGrid"></div>
+  </div></section>
+  <section class="about" id="about"><div class="wrap about-grid"><div><span class="eyebrow">SIMPLE. ORGANIZED. CONNECTED.</span><h2 style="margin-top:18px">Your campus event hub</h2><p class="sub" style="line-height:1.8">CampusConnect makes it easier for students to discover activities and register their interest. From technical symposiums to cultural celebrations, stay in the loop and never miss a moment.</p><div class="steps"><div class="step"><span class="num">01</span><div><b>Discover</b><div class="sub">Browse events by category.</div></div></div><div class="step"><span class="num">02</span><div><b>Register</b><div class="sub">Submit your details in a few clicks.</div></div></div><div class="step"><span class="num">03</span><div><b>Participate</b><div class="sub">Show up, meet people, and enjoy.</div></div></div></div></div><div class="about-box"><h3>Have an event idea?</h3><p>Bring your campus community together. Connect with your student coordinators or college event committee to propose and organize your next event.</p><a class="btn" href="mailto:events@yourcollege.edu">Contact event team</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><b>CampusConnect</b> · College Event Management</div><div>Made for campus communities · 2026</div></div></footer>
+<dialog id="registerDialog"><form class="modal" id="registerForm"><h2>Register for event</h2><p id="selectedEvent">Complete your details to register your interest.</p><div class="field"><label for="studentName">Full name</label><input id="studentName" required placeholder="Enter your name"></div><div class="field"><label for="studentEmail">College email</label><input id="studentEmail" type="email" required placeholder="you@college.edu"></div><div class="field"><label for="studentDept">Department</label><select id="studentDept" required><option value="">Select department</option><option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option></select></div><div class="modal-actions"><button type="button" class="btn close" id="closeDialog">Cancel</button><button class="btn" type="submit">Submit registration</button></div></form></dialog>
+<script>
+const events=[
+ {id:1,title:"CodeSprint Hackathon",category:"Technical",date:"Dec 12, 2026",time:"9:00 AM",place:"Innovation Lab",icon:"💻",desc:"Build creative solutions, collaborate with developers, and compete for exciting prizes."},
+ {id:2,title:"Rhythm & Revelry",category:"Cultural",date:"Dec 18, 2026",time:"4:00 PM",place:"Open Air Theatre",icon:"🎤",desc:"An evening of music, dance, performances, and unforgettable campus memories."},
+ {id:3,title:"Inter-College Football",category:"Sports",date:"Dec 20, 2026",time:"8:30 AM",place:"College Ground",icon:"⚽",desc:"Bring your team spirit and cheer for your college in the championship matches."},
+ {id:4,title:"AI & Future Tech Summit",category:"Technical",date:"Jan 08, 2027",time:"10:00 AM",place:"Seminar Hall",icon:"🤖",desc:"Explore artificial intelligence, emerging technologies, and real-world innovations."},
+ {id:5,title:"Battle of the Bands",category:"Cultural",date:"Jan 15, 2027",time:"5:00 PM",place:"Main Auditorium",icon:"🎸",desc:"Watch talented student bands compete live. Great music, energy, and fun."},
+ {id:6,title:"Campus Marathon",category:"Sports",date:"Jan 22, 2027",time:"6:00 AM",place:"Main Entrance",icon:"🏃",desc:"Challenge yourself, stay active, and run together for a healthier campus."}
+];
+const grid=document.getElementById('eventGrid'), dialog=document.getElementById('registerDialog');
+let activeEvent=null, currentFilter='All';
+function render(){
+ const list=events.filter(e=>currentFilter==='All'||e.category===currentFilter);
+ document.getElementById('eventCount').textContent=`${list.length} event${list.length===1?'':'s'}`;
+ grid.innerHTML=list.length?list.map(e=>`<article class="event"><div class="event-banner">${e.icon}</div><div class="event-body"><span class="tag">${e.category}</span><h3>${e.title}</h3><p>${e.desc}</p><div class="meta"><span>📅 ${e.date}</span><span>📍 ${e.place}</span></div><button class="btn" onclick="openRegistration(${e.id})">Register now →</button></div></article>`).join(''):'<div class="empty">No events in this category yet.</div>';
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');currentFilter=b.dataset.filter;render()}));
+window.openRegistration=id=>{activeEvent=events.find(e=>e.id===id);document.getElementById('selectedEvent').textContent=`Register your interest for ${activeEvent.title}.`;dialog.showModal()};
+document.getElementById('closeDialog').onclick=()=>dialog.close();
+document.getElementById('registerForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const registration={event:activeEvent.title,name:document.getElementById('studentName').value,email:document.getElementById('studentEmail').value,department:document.getElementById('studentDept').value,registeredAt:new Date().toISOString()};
+ const saved=JSON.parse(localStorage.getItem('campusconnect_registrations')||'[]');saved.push(registration);localStorage.setItem('campusconnect_registrations',JSON.stringify(saved));
+ dialog.close();e.target.reset();alert(`Thanks, ${registration.name}! Your interest in ${registration.event} has been saved on this device.`);
+});
+render();
+</script>
+</body></html>
